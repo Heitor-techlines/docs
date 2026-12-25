@@ -1,1 +1,52 @@
-<!doctype html><html lang=pt-BR><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Wechie Docs — Wechie Docs</title><link rel=icon href=/favicon.jpg><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#111}a{color:#0a7}nav a{margin-right:16px}code{background:#eee;padding:2px 6px;border-radius:4px}pre{background:#111;color:#eee;padding:16px;border-radius:8px;overflow:auto}</style></head><body><header style="display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid #eee;margin-bottom:28px"><a href=/ style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#111"><img src=/favicon.jpg alt=Wechie style="height:32px"><b>Docs</b></a><input type=search placeholder="Pesquisar na documentação" style="flex:1;padding:10px 14px;border:1px solid #ddd;border-radius:999px"><a href="https://wechie.com/auth" style="text-decoration:none;color:#111">Conta</a></header><h1>Wechie Docs</h1><p>Documentação, termos, privacidade e suporte do Wechie, num lugar só.</p><h2>Documentação</h2><ul><li><a href=/gl>GL</a></li><li><a href=/lenses>Wechie Lenses</a></li><li><a href=/formats>Formatos</a></li></ul><h2>Legal</h2><ul><li><a href=/privacy>Privacidade</a></li><li><a href=/terms>Termos</a></li></ul><h2>Ajuda</h2><ul><li><a href=/support>Suporte</a></li></ul><script>const P=[["GL","/gl"],["Lenses","/lenses"],["Formatos","/formats"],["Privacidade","/privacy"],["Termos","/terms"],["Suporte","/support"]];document.querySelector("input[type=search]").addEventListener("input",e=>{const q=e.target.value.toLowerCase();let b=document.getElementById("res");if(!b){b=document.createElement("div");b.id="res";e.target.after(b)}b.innerHTML=q?P.filter(p=>p[0].toLowerCase().includes(q)).map(p=>`<div><a href=${p[1]}>${p[0]}</a></div>`).join(""):""});fetch("https://wechie.com/api/session",{credentials:"include"}).then(r=>r.json()).then(d=>{if(d.ok)document.querySelector("header a:last-child").textContent="Minha conta"}).catch(()=>{})</script></body></html>
+<!doctype html>
+<html lang=pt-BR>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content='width=device-width,initial-scale=1'>
+<title>Wechie Docs — Wechie Docs</title>
+<link rel=icon href=/favicon.jpg>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#111}a{color:#0a7}nav a{margin-right:16px}code{background:#eee;padding:2px 6px;border-radius:4px}pre{background:#111;color:#eee;padding:16px;border-radius:8px;overflow:auto}</style>
+</head>
+<body>
+<header style="display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid #eee;margin-bottom:28px">
+<a href=/ style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#111">
+<img src=/favicon.jpg alt=Wechie style="height:32px">
+<b>Docs</b>
+</a>
+<input type=search placeholder="Pesquisar na documentação" style="flex:1;padding:10px 14px;border:1px solid #ddd;border-radius:999px">
+<a href="https://wechie.com/auth" style="text-decoration:none;color:#111">Conta</a>
+</header>
+<h1>Wechie Docs</h1>
+<p>Documentação, termos, privacidade e suporte do Wechie, num lugar só.</p>
+<h2>Documentação</h2>
+<ul>
+<li>
+<a href=/gl>GL</a>
+</li>
+<li>
+<a href=/lenses>Wechie Lenses</a>
+</li>
+<li>
+<a href=/formats>Formatos</a>
+</li>
+</ul>
+<h2>Legal</h2>
+<ul>
+<li>
+<a href=/privacy>Privacidade</a>
+</li>
+<li>
+<a href=/terms>Termos</a>
+</li>
+</ul>
+<h2>Ajuda</h2>
+<ul>
+<li>
+<a href=/support>Suporte</a>
+</li>
+</ul>
+<script>const P=[["GL","/gl"],["Lenses","/lenses"],["Formatos","/formats"],["Privacidade","/privacy"],["Termos","/terms"],["Suporte","/support"]];document.querySelector("input[type=search]").addEventListener("input",e=>{const q=e.target.value.toLowerCase();let b=document.getElementById("res");if(!b){b=document.createElement("div");b.id="res";e.target.after(b)}b.innerHTML=q?P.filter(p=>p[0].toLowerCase().includes(q)).map(p=>`<div>
+<a href=${p[1]}>${p[0]}</a>
+</div>`).join(""):""});fetch("https://wechie.com/api/session",{credentials:"include"}).then(r=>r.json()).then(d=>{if(d.ok)document.querySelector("header a:last-child").textContent="Minha conta"}).catch(()=>{})</script>
+</body>
+</html>

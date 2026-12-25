@@ -1,13 +1,37 @@
-<!doctype html><html lang=pt-BR><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>GL — Wechie Docs</title><link rel=icon href=/favicon.jpg><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#111}a{color:#0a7}nav a{margin-right:16px}code{background:#eee;padding:2px 6px;border-radius:4px}pre{background:#111;color:#eee;}pre code{background:transparent;color:#eee;padding:16px;border-radius:8px;overflow:auto}</style></head><body><header style="display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid #eee;margin-bottom:28px"><a href=/ style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#111"><img src=/favicon.jpg alt=Wechie style="height:32px"><b>Docs</b></a><input type=search placeholder="Pesquisar na documentação" style="flex:1;padding:10px 14px;border:1px solid #ddd;border-radius:999px"><a href="https://wechie.com/auth" style="text-decoration:none;color:#111">Conta</a></header><h1>GL</h1>
+<!doctype html>
+<html lang=pt-BR>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content='width=device-width,initial-scale=1'>
+<title>GL — Wechie Docs</title>
+<link rel=icon href=/favicon.jpg>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#111}a{color:#0a7}nav a{margin-right:16px}code{background:#eee;padding:2px 6px;border-radius:4px}pre{background:#111;color:#eee;}pre code{background:transparent;color:#eee;padding:16px;border-radius:8px;overflow:auto}</style>
+</head>
+<body>
+<header style="display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid #eee;margin-bottom:28px">
+<a href=/ style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#111">
+<img src=/favicon.jpg alt=Wechie style="height:32px">
+<b>Docs</b>
+</a>
+<input type=search placeholder="Pesquisar na documentação" style="flex:1;padding:10px 14px;border:1px solid #ddd;border-radius:999px">
+<a href="https://wechie.com/auth" style="text-decoration:none;color:#111">Conta</a>
+</header>
+<h1>GL</h1>
 <header>
-  <div class="anel" aria-hidden="true"></div>
-  <h1>GL <span>· Game Lenses</span></h1>
+  <div class="anel" aria-hidden="true">
+</div>
+  <h1>GL <span>· Game Lenses</span>
+</h1>
   <p class="sub">A linguagem de programação das lentes do Wechie. Tags desenham, blocos reagem, o rosto comanda.</p>
 </header>
 <main>
   <h2>Um jogo inteiro em 12 linhas</h2>
-  <pre><code><span class="tag">&lt;button</span> <span class="attr">id</span>=<span class="str">"oi"</span> <span class="attr">color</span>=<span class="str">"#1100FF"</span> <span class="attr">textColor</span>=<span class="str">"#FFFFFF"</span> <span class="attr">localisation</span>=<span class="str">"50x, 85y"</span> <span class="attr">size</span>=<span class="str">"20"</span><span class="tag">&gt;</span>OK<span class="tag">&lt;/button&gt;</span>
-<span class="tag">&lt;text</span> <span class="attr">id</span>=<span class="str">"aviso"</span> <span class="attr">color</span>=<span class="str">"#FFFFFF"</span> <span class="attr">size</span>=<span class="str">"20"</span> <span class="attr">localisation</span>=<span class="str">"50x, 15y"</span><span class="tag">&gt;</span>Abre a boca!<span class="tag">&lt;/text&gt;</span>
+  <pre>
+<code>
+<span class="tag">&lt;button</span> <span class="attr">id</span>=<span class="str">"oi"</span> <span class="attr">color</span>=<span class="str">"#1100FF"</span> <span class="attr">textColor</span>=<span class="str">"#FFFFFF"</span> <span class="attr">localisation</span>=<span class="str">"50x, 85y"</span> <span class="attr">size</span>=<span class="str">"20"</span>
+<span class="tag">&gt;</span>OK<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;text</span> <span class="attr">id</span>=<span class="str">"aviso"</span> <span class="attr">color</span>=<span class="str">"#FFFFFF"</span> <span class="attr">size</span>=<span class="str">"20"</span> <span class="attr">localisation</span>=<span class="str">"50x, 15y"</span>
+<span class="tag">&gt;</span>Abre a boca!<span class="tag">&lt;/text&gt;</span>
 
 <span class="kw">atStart</span>
   aviso.<span class="fn">hide</span>()
@@ -16,54 +40,152 @@
   aviso.<span class="fn">show</span>()
 
 <span class="kw">while</span> <span class="fn">face.mouthOpen</span>() &lt;= <span class="num">50</span>
-  aviso.<span class="fn">hide</span>()</code></pre>
+  aviso.<span class="fn">hide</span>()</code>
+</pre>
   <p>Botão, texto e a sua boca. E quando quiser, modelos 3D de verdade com <code>&lt;glb&gt;</code>, presos no rosto ou de pé na cena.</p>
 
   <h2>As regras</h2>
   <ul>
-    <li><strong>Tags</strong> ficam na margem, uma por linha, cada uma com <code>id</code>.</li>
-    <li><strong>Blocos</strong> são recuados com dois espaços, como no Python.</li>
-    <li><strong>Posição</strong> é porcentagem da tela: <code>localisation="50x, 50y"</code> é o centro, <code>0</code> e <code>100</code> são as bordas. Pode usar variável: <code>"Xx, Yy"</code>.</li>
-    <li><strong>Comentários</strong> começam com <code>#</code> fora das aspas. Dentro das aspas, <code>#</code> é cor: <code>color="#00FF66"</code> não é comentário.</li>
+    <li>
+<strong>Tags</strong> ficam na margem, uma por linha, cada uma com <code>id</code>.</li>
+    <li>
+<strong>Blocos</strong> são recuados com dois espaços, como no Python.</li>
+    <li>
+<strong>Posição</strong> é porcentagem da tela: <code>localisation="50x, 50y"</code> é o centro, <code>0</code> e <code>100</code> são as bordas. Pode usar variável: <code>"Xx, Yy"</code>.</li>
+    <li>
+<strong>Comentários</strong> começam com <code>#</code> fora das aspas. Dentro das aspas, <code>#</code> é cor: <code>color="#00FF66"</code> não é comentário.</li>
     <li>Camadas do editor visual do Wechie Lenses viram tags sozinhas, com <code>anchor</code> no ponto do rosto.</li>
   </ul>
 
   <h2>Tags: o que cada uma desenha</h2>
   <p>Tags são os componentes da lente. Cada uma desenha uma coisa na tela ou no rosto, e ganha um <code>id</code> pra você comandar pelo código. Toda tag aceita <code>id</code> e <code>localisation</code>, e todas aceitam <code>show()</code> e <code>hide()</code>.</p>
-  <h3><code>&lt;glb&gt;</code> — modelo 3D</h3>
+  <h3>
+<code>&lt;glb&gt;</code> — modelo 3D</h3>
   <p>Um objeto 3D de verdade, de um arquivo <code>.glb</code>: óculos, chapéu, coroa, um personagem. Com <code>anchor</code>, ele fica preso num ponto do rosto e acompanha a cabeça. Sem <code>anchor</code>, ele fica de pé na cena, no chão, como um objeto no ambiente. Se o modelo tiver animações, você toca pelo código.</p>
-  <pre><code><span class="tag">&lt;glb</span> <span class="attr">id</span>=<span class="str">"oculos"</span> <span class="attr">src</span>=<span class="str">"oculos.glb"</span> <span class="attr">anchor</span>=<span class="str">"nose_bridge"</span> <span class="attr">size</span>=<span class="str">"30"</span><span class="tag">&gt;</span>
-<span class="tag">&lt;glb</span> <span class="attr">id</span>=<span class="str">"cachorro"</span> <span class="attr">src</span>=<span class="str">"cachorro.glb"</span> <span class="attr">localisation</span>=<span class="str">"50x, 90y"</span> <span class="attr">size</span>=<span class="str">"40"</span><span class="tag">&gt;</span></code></pre>
-  <h3><code>&lt;image&gt;</code> — imagem PNG</h3>
+  <pre>
+<code>
+<span class="tag">&lt;glb</span> <span class="attr">id</span>=<span class="str">"oculos"</span> <span class="attr">src</span>=<span class="str">"oculos.glb"</span> <span class="attr">anchor</span>=<span class="str">"nose_bridge"</span> <span class="attr">size</span>=<span class="str">"30"</span>
+<span class="tag">&gt;</span>
+<span class="tag">&lt;glb</span> <span class="attr">id</span>=<span class="str">"cachorro"</span> <span class="attr">src</span>=<span class="str">"cachorro.glb"</span> <span class="attr">localisation</span>=<span class="str">"50x, 90y"</span> <span class="attr">size</span>=<span class="str">"40"</span>
+<span class="tag">&gt;</span>
+</code>
+</pre>
+  <h3>
+<code>&lt;image&gt;</code> — imagem PNG</h3>
   <p>Uma imagem plana, como orelhas de cachorro desenhadas ou um logo no canto da tela. Com <code>anchor</code>, gruda no rosto. Sem, fica fixa na posição da tela.</p>
-  <h3><code>&lt;gif&gt;</code> — GIF animado</h3>
+  <h3>
+<code>&lt;gif&gt;</code> — GIF animado</h3>
   <p>Uma animação em GIF, fogo, confete, coração pulsando. Dá pra pausar e retomar pelo código.</p>
-  <h3><code>&lt;button&gt;</code> — botão tocável</h3>
+  <h3>
+<code>&lt;button&gt;</code> — botão tocável</h3>
   <p>O que a pessoa toca. É como o jogo recebe entrada: <code>on tap</code> quando toca, <code>while holdOn</code> enquanto segura. O texto vai entre as tags.</p>
-  <h3><code>&lt;text&gt;</code> — texto na tela</h3>
+  <h3>
+<code>&lt;text&gt;</code> — texto na tela</h3>
   <p>Placar, aviso, instrução. O texto pode mudar durante o jogo com <code>aviso.text = "..."</code>.</p>
-  <h3><code>&lt;shape&gt;</code> — forma 3D</h3>
+  <h3>
+<code>&lt;shape&gt;</code> — forma 3D</h3>
   <p>Círculo, quadrado, triângulo, estrela ou coração, sem precisar de arquivo. Bom pra alvo, moeda, vida, enfeite rápido. A forma tem volume de verdade: círculo vira esfera, quadrado vira cubo, triângulo vira cone, e estrela e coração ganham espessura, com luz e sombra na cor que você escolher.</p>
   <p>Com <code>anchor</code>, ela gruda num ponto da cabeça e segue o rosto. Sem <code>anchor</code>, com <code>localisation</code>, fica na posição da tela; na câmera traseira, fica de pé na cena do ambiente.</p>
-  <pre><code><span class="tag">&lt;shape</span> <span class="attr">id</span>=<span class="str">"nariz"</span> <span class="attr">shape</span>=<span class="str">"circle"</span> <span class="attr">color</span>=<span class="str">"#FF0000"</span> <span class="attr">anchor</span>=<span class="str">"nose_tip"</span> <span class="attr">size</span>=<span class="str">"30"</span><span class="tag">&gt;</span></code></pre>
+  <pre>
+<code>
+<span class="tag">&lt;shape</span> <span class="attr">id</span>=<span class="str">"nariz"</span> <span class="attr">shape</span>=<span class="str">"circle"</span> <span class="attr">color</span>=<span class="str">"#FF0000"</span> <span class="attr">anchor</span>=<span class="str">"nose_tip"</span> <span class="attr">size</span>=<span class="str">"30"</span>
+<span class="tag">&gt;</span>
+</code>
+</pre>
   <p>Isso é uma esfera vermelha no nariz, seguindo o rosto. O <code>size</code> com <code>anchor</code> é porcentagem da largura da cabeça: <code>100</code> é a cabeça inteira, <code>30</code> é 30% dela, e acompanha se a pessoa aproximar da câmera. Sem <code>anchor</code>, o <code>size</code> é porcentagem da tela. Vale o mesmo pra <code>&lt;image&gt;</code> e <code>&lt;glb&gt;</code>: o tamanho que você vê no editor é o tamanho no Run.</p>
-  <h3><code>&lt;sound&gt;</code> — som</h3>
+  <h3>
+<code>&lt;sound&gt;</code> — som</h3>
   <p>Música ou efeito sonoro. Não desenha nada; você toca, pausa e para pelo código.</p>
   <h3>Atributos de cada tag</h3>
   <table>
-    <tr><th>Tag</th><th>Atributos</th><th>Comandos</th></tr>
-    <tr><td><code>&lt;glb&gt;</code></td><td><code>src</code>, <code>anchor</code>, <code>size</code></td><td><code>animate()</code>, <code>animate("Nome")</code>, <code>stop()</code>, <code>continue()</code>, <code>restart()</code>, <code>flip = left</code></td></tr>
-    <tr><td><code>&lt;image&gt;</code></td><td><code>src</code>, <code>anchor</code>, <code>size</code></td><td><code>flip = left</code></td></tr>
-    <tr><td><code>&lt;gif&gt;</code></td><td><code>src</code>, <code>size</code></td><td><code>stop()</code>, <code>continue()</code>, <code>restart()</code></td></tr>
-    <tr><td><code>&lt;button&gt;</code></td><td><code>color</code>, <code>textColor</code>, <code>size</code>, texto entre as tags</td><td><code>on tap id</code>, <code>while holdOn id</code></td></tr>
-    <tr><td><code>&lt;text&gt;</code></td><td><code>color</code>, <code>size</code>, texto entre as tags</td><td><code>aviso.text = "..."</code></td></tr>
-    <tr><td><code>&lt;shape&gt;</code></td><td><code>shape</code> (circle, square, triangle, star, heart), <code>color</code>, <code>size</code>, <code>anchor</code> ou <code>localisation</code></td><td><code>show()</code>, <code>hide()</code></td></tr>
-    <tr><td><code>&lt;sound&gt;</code></td><td><code>src</code></td><td><code>play()</code>, <code>pause()</code>, <code>stop()</code>, <code>restart()</code></td></tr>
+    <tr>
+<th>Tag</th>
+<th>Atributos</th>
+<th>Comandos</th>
+</tr>
+    <tr>
+<td>
+<code>&lt;glb&gt;</code>
+</td>
+<td>
+<code>src</code>, <code>anchor</code>, <code>size</code>
+</td>
+<td>
+<code>animate()</code>, <code>animate("Nome")</code>, <code>stop()</code>, <code>continue()</code>, <code>restart()</code>, <code>flip = left</code>
+</td>
+</tr>
+    <tr>
+<td>
+<code>&lt;image&gt;</code>
+</td>
+<td>
+<code>src</code>, <code>anchor</code>, <code>size</code>
+</td>
+<td>
+<code>flip = left</code>
+</td>
+</tr>
+    <tr>
+<td>
+<code>&lt;gif&gt;</code>
+</td>
+<td>
+<code>src</code>, <code>size</code>
+</td>
+<td>
+<code>stop()</code>, <code>continue()</code>, <code>restart()</code>
+</td>
+</tr>
+    <tr>
+<td>
+<code>&lt;button&gt;</code>
+</td>
+<td>
+<code>color</code>, <code>textColor</code>, <code>size</code>, texto entre as tags</td>
+<td>
+<code>on tap id</code>, <code>while holdOn id</code>
+</td>
+</tr>
+    <tr>
+<td>
+<code>&lt;text&gt;</code>
+</td>
+<td>
+<code>color</code>, <code>size</code>, texto entre as tags</td>
+<td>
+<code>aviso.text = "..."</code>
+</td>
+</tr>
+    <tr>
+<td>
+<code>&lt;shape&gt;</code>
+</td>
+<td>
+<code>shape</code> (circle, square, triangle, star, heart), <code>color</code>, <code>size</code>, <code>anchor</code> ou <code>localisation</code>
+</td>
+<td>
+<code>show()</code>, <code>hide()</code>
+</td>
+</tr>
+    <tr>
+<td>
+<code>&lt;sound&gt;</code>
+</td>
+<td>
+<code>src</code>
+</td>
+<td>
+<code>play()</code>, <code>pause()</code>, <code>stop()</code>, <code>restart()</code>
+</td>
+</tr>
   </table>
-  <p><code>anchor</code> prende no rosto: <code>nose_bridge</code>, <code>nose_tip</code>, <code>head_top</code>, <code>eye_l</code> e os outros pontos da cabeça. Use <code>anchor</code> ou <code>localisation</code>, um ou outro. Sem <code>anchor</code>, um <code>&lt;glb&gt;</code> ou uma <code>&lt;shape&gt;</code> vira objeto de cena, de pé no ambiente, inclusive na câmera traseira.</p>
+  <p>
+<code>anchor</code> prende no rosto: <code>nose_bridge</code>, <code>nose_tip</code>, <code>head_top</code>, <code>eye_l</code> e os outros pontos da cabeça. Use <code>anchor</code> ou <code>localisation</code>, um ou outro. Sem <code>anchor</code>, um <code>&lt;glb&gt;</code> ou uma <code>&lt;shape&gt;</code> vira objeto de cena, de pé no ambiente, inclusive na câmera traseira.</p>
 
   <h2>Blocos</h2>
-  <pre><code><span class="kw">atStart</span>            <span class="com"># roda uma vez, quando a lente abre</span>
+  <pre>
+<code>
+<span class="kw">atStart</span>            <span class="com"># roda uma vez, quando a lente abre</span>
   <span class="kw">let</span> pontos = <span class="num">0</span>
 
 <span class="kw">on tap</span> oi          <span class="com"># quando o botão é tocado</span>
@@ -75,50 +197,182 @@
 <span class="kw">if</span> pontos &gt;= <span class="num">10</span>      <span class="com"># if / elif / else no topo rodam 60x por segundo</span>
   aviso.<span class="fn">show</span>()
 <span class="kw">else</span>
-  aviso.<span class="fn">hide</span>()</code></pre>
-  <p><code>while</code> e <code>if</code> no topo do arquivo rodam a cada passo, 60 vezes por segundo. Dentro de um bloco, <code>while</code> é loop de verdade, com trava pra não congelar a lente.</p>
+  aviso.<span class="fn">hide</span>()</code>
+</pre>
+  <p>
+<code>while</code> e <code>if</code> no topo do arquivo rodam a cada passo, 60 vezes por segundo. Dentro de um bloco, <code>while</code> é loop de verdade, com trava pra não congelar a lente.</p>
   <p>Comparações: <code>==</code> igual, <code>!=</code> diferente, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>. Lógica: <code>and</code>, <code>or</code>, <code>not</code>. Condições especiais: <code>holdOn botao</code>, <code>nothingHeld</code>.</p>
 
   <h2>O rosto</h2>
   <table>
-    <tr><th>Função</th><th>O que mede</th></tr>
-    <tr><td><code>face.mouthOpen()</code></td><td>Boca aberta, 0 a 100</td></tr>
-    <tr><td><code>face.smile()</code></td><td>Sorriso, 0 a 100</td></tr>
-    <tr><td><code>face.eyesClosed()</code></td><td>Olhos fechados, 0 a 100</td></tr>
-    <tr><td><code>face.eyebrowsUp()</code></td><td>Sobrancelhas levantadas, 0 a 100</td></tr>
-    <tr><td><code>face.headTilt()</code></td><td>Inclinação da cabeça, 0 a 180</td></tr>
+    <tr>
+<th>Função</th>
+<th>O que mede</th>
+</tr>
+    <tr>
+<td>
+<code>face.mouthOpen()</code>
+</td>
+<td>Boca aberta, 0 a 100</td>
+</tr>
+    <tr>
+<td>
+<code>face.smile()</code>
+</td>
+<td>Sorriso, 0 a 100</td>
+</tr>
+    <tr>
+<td>
+<code>face.eyesClosed()</code>
+</td>
+<td>Olhos fechados, 0 a 100</td>
+</tr>
+    <tr>
+<td>
+<code>face.eyebrowsUp()</code>
+</td>
+<td>Sobrancelhas levantadas, 0 a 100</td>
+</tr>
+    <tr>
+<td>
+<code>face.headTilt()</code>
+</td>
+<td>Inclinação da cabeça, 0 a 180</td>
+</tr>
   </table>
 
   <h2>Funções: o que cada uma faz</h2>
   <p>Funções são os comandos que você dá a um componente, sempre com o <code>id</code> dele na frente: <code>oculos.hide()</code>.</p>
   <table>
-    <tr><th>Função</th><th>Para que serve</th></tr>
-    <tr><td><code>id.show()</code></td><td>Mostra o componente. Serve pra revelar prêmio, texto, objeto.</td></tr>
-    <tr><td><code>id.hide()</code></td><td>Esconde o componente, sem apagar. Serve pra sumir com o que já foi pego ou respondido.</td></tr>
-    <tr><td><code>id.animate()</code></td><td>Toca a animação do modelo 3D. Só <code>&lt;glb&gt;</code>.</td></tr>
-    <tr><td><code>id.animate("Nome")</code></td><td>Toca uma animação específica do modelo, pelo nome que veio no arquivo.</td></tr>
-    <tr><td><code>id.stop()</code></td><td>Para a animação do <code>&lt;glb&gt;</code>, do <code>&lt;gif&gt;</code> ou o som.</td></tr>
-    <tr><td><code>id.continue()</code></td><td>Continua de onde parou.</td></tr>
-    <tr><td><code>id.restart()</code></td><td>Recomeça a animação ou o som do zero.</td></tr>
-    <tr><td><code>musica.play()</code></td><td>Toca o som. Só <code>&lt;sound&gt;</code>.</td></tr>
-    <tr><td><code>musica.pause()</code></td><td>Pausa o som, guardando o ponto.</td></tr>
-    <tr><td><code>face.mouthOpen()</code> e irmãs</td><td>Leem o rosto pela câmera e devolvem um número. É assim que a lente reage à pessoa.</td></tr>
+    <tr>
+<th>Função</th>
+<th>Para que serve</th>
+</tr>
+    <tr>
+<td>
+<code>id.show()</code>
+</td>
+<td>Mostra o componente. Serve pra revelar prêmio, texto, objeto.</td>
+</tr>
+    <tr>
+<td>
+<code>id.hide()</code>
+</td>
+<td>Esconde o componente, sem apagar. Serve pra sumir com o que já foi pego ou respondido.</td>
+</tr>
+    <tr>
+<td>
+<code>id.animate()</code>
+</td>
+<td>Toca a animação do modelo 3D. Só <code>&lt;glb&gt;</code>.</td>
+</tr>
+    <tr>
+<td>
+<code>id.animate("Nome")</code>
+</td>
+<td>Toca uma animação específica do modelo, pelo nome que veio no arquivo.</td>
+</tr>
+    <tr>
+<td>
+<code>id.stop()</code>
+</td>
+<td>Para a animação do <code>&lt;glb&gt;</code>, do <code>&lt;gif&gt;</code> ou o som.</td>
+</tr>
+    <tr>
+<td>
+<code>id.continue()</code>
+</td>
+<td>Continua de onde parou.</td>
+</tr>
+    <tr>
+<td>
+<code>id.restart()</code>
+</td>
+<td>Recomeça a animação ou o som do zero.</td>
+</tr>
+    <tr>
+<td>
+<code>musica.play()</code>
+</td>
+<td>Toca o som. Só <code>&lt;sound&gt;</code>.</td>
+</tr>
+    <tr>
+<td>
+<code>musica.pause()</code>
+</td>
+<td>Pausa o som, guardando o ponto.</td>
+</tr>
+    <tr>
+<td>
+<code>face.mouthOpen()</code> e irmãs</td>
+<td>Leem o rosto pela câmera e devolvem um número. É assim que a lente reage à pessoa.</td>
+</tr>
   </table>
   <p>Propriedades você muda com <code>=</code>: <code>oculos.flip = left</code> espelha o modelo, <code>aviso.text = "Você ganhou!"</code> troca o texto.</p>
 
   <h2>Condições: quando cada bloco roda</h2>
   <table>
-    <tr><th>Condição</th><th>Para que serve</th></tr>
-    <tr><td><code>atStart</code></td><td>Roda uma vez, quando a lente abre. Preparar variáveis, esconder o que começa escondido.</td></tr>
-    <tr><td><code>on tap botao</code></td><td>Roda quando a pessoa toca no botão. Responder, pular, atirar, confirmar.</td></tr>
-    <tr><td><code>while holdOn botao</code></td><td>Roda enquanto o botão está segurado. Carregar força, acelerar, mirar.</td></tr>
-    <tr><td><code>while nothingHeld</code></td><td>Roda enquanto nenhum botão está segurado. O estado de espera do jogo.</td></tr>
-    <tr><td><code>if condicao</code> no topo</td><td>Testa 60 vezes por segundo. Reagir ao rosto, ao placar, ao tempo.</td></tr>
-    <tr><td><code>elif</code> / <code>else</code></td><td>Os outros caminhos do <code>if</code>: se não for isso, tenta aquilo; senão, o padrão.</td></tr>
-    <tr><td><code>while condicao</code> no topo</td><td>Roda a cada passo enquanto a condição for verdade. Manter algo visível, seguir o rosto.</td></tr>
-    <tr><td><code>while</code> dentro de bloco</td><td>Loop de verdade, repete até a condição falhar, com trava de segurança. Contar, somar, repetir uma ação.</td></tr>
-    <tr><td><code>== != &lt; &gt; &lt;= &gt;=</code></td><td>Comparar números: placar, abertura da boca, tempo.</td></tr>
-    <tr><td><code>and or not</code></td><td>Juntar condições: boca aberta <em>e</em> olhos fechados, isso <em>ou</em> aquilo, <em>não</em> isso.</td></tr>
+    <tr>
+<th>Condição</th>
+<th>Para que serve</th>
+</tr>
+    <tr>
+<td>
+<code>atStart</code>
+</td>
+<td>Roda uma vez, quando a lente abre. Preparar variáveis, esconder o que começa escondido.</td>
+</tr>
+    <tr>
+<td>
+<code>on tap botao</code>
+</td>
+<td>Roda quando a pessoa toca no botão. Responder, pular, atirar, confirmar.</td>
+</tr>
+    <tr>
+<td>
+<code>while holdOn botao</code>
+</td>
+<td>Roda enquanto o botão está segurado. Carregar força, acelerar, mirar.</td>
+</tr>
+    <tr>
+<td>
+<code>while nothingHeld</code>
+</td>
+<td>Roda enquanto nenhum botão está segurado. O estado de espera do jogo.</td>
+</tr>
+    <tr>
+<td>
+<code>if condicao</code> no topo</td>
+<td>Testa 60 vezes por segundo. Reagir ao rosto, ao placar, ao tempo.</td>
+</tr>
+    <tr>
+<td>
+<code>elif</code> / <code>else</code>
+</td>
+<td>Os outros caminhos do <code>if</code>: se não for isso, tenta aquilo; senão, o padrão.</td>
+</tr>
+    <tr>
+<td>
+<code>while condicao</code> no topo</td>
+<td>Roda a cada passo enquanto a condição for verdade. Manter algo visível, seguir o rosto.</td>
+</tr>
+    <tr>
+<td>
+<code>while</code> dentro de bloco</td>
+<td>Loop de verdade, repete até a condição falhar, com trava de segurança. Contar, somar, repetir uma ação.</td>
+</tr>
+    <tr>
+<td>
+<code>== != &lt; &gt; &lt;= &gt;=</code>
+</td>
+<td>Comparar números: placar, abertura da boca, tempo.</td>
+</tr>
+    <tr>
+<td>
+<code>and or not</code>
+</td>
+<td>Juntar condições: boca aberta <em>e</em> olhos fechados, isso <em>ou</em> aquilo, <em>não</em> isso.</td>
+</tr>
   </table>
 
   <h2>Valores</h2>
@@ -128,4 +382,8 @@
   <p>No <strong>Wechie Lenses</strong>, o editor de código tem syntax highlighting, indentação automática, terminal com <code>gl run</code> e botão de play com câmera. O editor 3D também tem Run. Publique a lente e ela roda no <strong>Wechie</strong>.</p>
 </main>
 <footer>GL · Game Lenses · World Lines</footer>
-<script>const P=[["GL","/gl"],["Lenses","/lenses"],["Formatos","/formats"],["Privacidade","/privacy"],["Termos","/terms"],["Suporte","/support"]];document.querySelector("input[type=search]").addEventListener("input",e=>{const q=e.target.value.toLowerCase();let b=document.getElementById("res");if(!b){b=document.createElement("div");b.id="res";e.target.after(b)}b.innerHTML=q?P.filter(p=>p[0].toLowerCase().includes(q)).map(p=>`<div><a href=${p[1]}>${p[0]}</a></div>`).join(""):""});fetch("https://wechie.com/api/session",{credentials:"include"}).then(r=>r.json()).then(d=>{if(d.ok)document.querySelector("header a:last-child").textContent="Minha conta"}).catch(()=>{})</script></body></html>
+<script>const P=[["GL","/gl"],["Lenses","/lenses"],["Formatos","/formats"],["Privacidade","/privacy"],["Termos","/terms"],["Suporte","/support"]];document.querySelector("input[type=search]").addEventListener("input",e=>{const q=e.target.value.toLowerCase();let b=document.getElementById("res");if(!b){b=document.createElement("div");b.id="res";e.target.after(b)}b.innerHTML=q?P.filter(p=>p[0].toLowerCase().includes(q)).map(p=>`<div>
+<a href=${p[1]}>${p[0]}</a>
+</div>`).join(""):""});fetch("https://wechie.com/api/session",{credentials:"include"}).then(r=>r.json()).then(d=>{if(d.ok)document.querySelector("header a:last-child").textContent="Minha conta"}).catch(()=>{})</script>
+</body>
+</html>
