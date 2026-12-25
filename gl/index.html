@@ -128,4 +128,4 @@
   <p>No <strong>Wechie Lenses</strong>, o editor de código tem syntax highlighting, indentação automática, terminal com <code>gl run</code> e botão de play com câmera. O editor 3D também tem Run. Publique a lente e ela roda no <strong>Wechie</strong>.</p>
 </main>
 <footer>GL · Game Lenses · World Lines</footer>
-</body></html>
+<script>const P=[["GL","/gl"],["Lenses","/lenses"],["Formatos","/formats"],["Privacidade","/privacy"],["Termos","/terms"],["Suporte","/support"]];document.querySelector("input[type=search]").addEventListener("input",e=>{const q=e.target.value.toLowerCase();let b=document.getElementById("res");if(!b){b=document.createElement("div");b.id="res";e.target.after(b)}b.innerHTML=q?P.filter(p=>p[0].toLowerCase().includes(q)).map(p=>`<div><a href=${p[1]}>${p[0]}</a></div>`).join(""):""});fetch("https://wechie.com/api/session",{credentials:"include"}).then(r=>r.json()).then(d=>{if(d.ok)document.querySelector("header a:last-child").textContent="Minha conta"}).catch(()=>{})</script></body></html>

@@ -72,4 +72,4 @@
 
       <h2>Mudanças</h2>
       <p>Avisamos sobre mudanças relevantes pelo app ou por e-mail.</p>
-    </body></html>
+    <script>const P=[["GL","/gl"],["Lenses","/lenses"],["Formatos","/formats"],["Privacidade","/privacy"],["Termos","/terms"],["Suporte","/support"]];document.querySelector("input[type=search]").addEventListener("input",e=>{const q=e.target.value.toLowerCase();let b=document.getElementById("res");if(!b){b=document.createElement("div");b.id="res";e.target.after(b)}b.innerHTML=q?P.filter(p=>p[0].toLowerCase().includes(q)).map(p=>`<div><a href=${p[1]}>${p[0]}</a></div>`).join(""):""});fetch("https://wechie.com/api/session",{credentials:"include"}).then(r=>r.json()).then(d=>{if(d.ok)document.querySelector("header a:last-child").textContent="Minha conta"}).catch(()=>{})</script></body></html>
