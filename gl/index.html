@@ -18,7 +18,7 @@ th, td { border: 1px solid #ddd; padding: 8px; text-align: left; vertical-align:
 <body>
 <header style="display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid #eee;margin-bottom:28px">
 <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#111">
-<img src="/favicon.png" alt="Wechie" style="height:32px">
+<img src="https://wechie.com/favicon.svg" alt="Wechie" style="height:32px">
 <b>Docs</b>
 </a>
 <input type="search" placeholder="Pesquisar na documentação" style="flex:1;padding:10px 14px;border:1px solid #ddd;border-radius:999px">
@@ -92,6 +92,26 @@ while face.mouthOpen() &lt; 50
 <p>Círculo, quadrado, triângulo, estrela ou coração, sem precisar de arquivo: <code>shape="circle"</code>, <code>"square"</code>, <code>"triangle"</code>, <code>"star"</code> ou <code>"heart"</code>. É uma forma plana na cor escolhida, não um objeto 3D. Com <code>anchor</code>, segue o ponto do rosto e inclina com a cabeça. Sem, fica na posição da tela.</p>
 <pre><code>&lt;shape id="nariz" shape="circle" size="20" anchor="nose_tip" color="#FF5C9A"&gt;</code></pre>
 <p>Com <code>anchor</code>, o <code>size</code> é porcentagem da largura da cabeça: <code>100</code> é a cabeça inteira, e acompanha se a pessoa aproximar da câmera. Sem <code>anchor</code>, o <code>size</code> é porcentagem da largura da tela. Vale o mesmo pra <code>&lt;image&gt;</code> e <code>&lt;glb&gt;</code>. Sem <code>size</code>, o padrão é <code>18</code>.</p>
+<p>Com <code>physics</code>, a forma vira um corpo que cai: <code>physics="jelly"</code> é gelatina, amassa ao bater, treme e volta; <code>physics="rigid"</code> é corpo duro, cai e quica sem deformar. Sem <code>physics</code>, a forma fica parada como sempre. Cada <code>blob.spawn()</code> nasce um corpo novo em cima, em posição aleatória, com o número <code>1</code> escrito nele. Dois corpos do mesmo número se tocando juntam num só, com o dobro do número, maior, e ele sai voando um pouco. <code>gravity="0.5"</code> deixa a gravidade mais fraca; sem ela, o padrão é <code>1</code>.</p>
+<pre><code>&lt;shape id="blob" shape="circle" color="#FF5C5C" size="18" physics="jelly"&gt;
+&lt;button id="soltar" localisation="50x, 90y" size="20"&gt;Soltar&lt;/button&gt;
+
+on tap soltar
+  blob.spawn()</code></pre>
+
+<h3><code>&lt;sandbox&gt;</code> — jogo de areia</h3>
+<p>Um mundo de grãos que ocupa a tela: cada célula cai, escorre, queima, cresce ou dissolve. Quem usa a lente toca e arrasta pra soltar o elemento escolhido. <code>element</code> é o elemento inicial, <code>brush</code> é o tamanho do pincel. Sem <code>element</code>, começa em areia; sem <code>brush</code>, o padrão é <code>3</code>.</p>
+<pre><code>&lt;sandbox id="mundo" element="sand" brush="3"&gt;
+&lt;button id="agua" localisation="25x, 90y" size="20"&gt;Água&lt;/button&gt;
+&lt;button id="limpar" localisation="75x, 90y" size="20"&gt;Limpar&lt;/button&gt;
+
+on tap agua
+  mundo.element = water
+
+on tap limpar
+  mundo.clear()</code></pre>
+<p>Os elementos são <code>sand</code> (areia), <code>water</code> (água), <code>stone</code> (pedra), <code>wood</code> (madeira), <code>earth</code> (terra, onde nascem planta e flor), <code>fire</code> (fogo), <code>lava</code>, <code>oil</code> (óleo), <code>acid</code> (ácido), <code>salt</code> (sal) e <code>erase</code> (apagar). Os nomes em português também valem: <code>areia</code>, <code>água</code>, <code>pedra</code>, <code>madeira</code>, <code>terra</code>, <code>fogo</code>, <code>óleo</code>, <code>ácido</code>, <code>sal</code> e <code>apagar</code>. Trocar pra um nome que não é elemento dá erro.</p>
+<p>Os elementos reagem entre si: fogo queima madeira, óleo e planta; água apaga o fogo e vira vapor; ácido dissolve areia, madeira, terra, planta, flor e sal, mas não derrete pedra; água encostando na lava forma uma camada de pedra que engrossa devagar, até um limite. <code>mundo.drop(50, 5)</code> solta o elemento escolhido num ponto da tela, em porcentagem, como um toque. <code>mundo.pause()</code> congela a simulação, <code>mundo.continue()</code> volta a andar, e <code>mundo.clear()</code> limpa o mundo.</p>
 
 <h3><code>&lt;sound&gt;</code> — som</h3>
 <p>Música ou efeito sonoro do projeto. Sem <code>size</code>, <code>localisation</code> nem <code>imageSrc</code>, não desenha nada e só toca pelo código. Com um deles, vira um player tocável na tela, com a imagem de <code>imageSrc</code> se houver. Escondido, continua tocando.</p>
@@ -135,8 +155,13 @@ while face.mouthOpen() &lt; 50
 </tr>
 <tr>
 <td><code>&lt;shape&gt;</code></td>
-<td><code>id</code>, <code>shape</code>, <code>size</code>, <code>localisation</code>, <code>color</code>, <code>anchor</code></td>
-<td>—</td>
+<td><code>id</code>, <code>shape</code>, <code>size</code>, <code>localisation</code>, <code>color</code>, <code>anchor</code>, <code>physics</code>, <code>gravity</code></td>
+<td><code>spawn()</code> (com <code>physics</code>)</td>
+</tr>
+<tr>
+<td><code>&lt;sandbox&gt;</code></td>
+<td><code>id</code>, <code>element</code>, <code>brush</code></td>
+<td><code>drop(x, y)</code>, <code>pause()</code>, <code>continue()</code>, <code>clear()</code></td>
 </tr>
 </table>
 <p><code>localization</code> com z também é aceito e vira <code>localisation</code>. <code>animation()</code> também é aceito e vira <code>animate()</code>.</p>
